@@ -23,10 +23,3 @@ Server pings are scheduled across the entire list instead of running strictly to
 
 Fabric
 Client-side only
-
----
-
-## Modpacks and redistribution
-
-You may use this mod in modpacks.
-Please do not merge this mod into other clients or mods.

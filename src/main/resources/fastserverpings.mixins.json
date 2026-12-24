@@ -4,6 +4,8 @@
   "package": "net.vansen.fastserverpings.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "OnlineServerEntryMixin",
+    "ServerListMixin",
     "ServerPingerMixin"
   ],
   "client": [

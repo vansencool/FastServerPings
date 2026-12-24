@@ -15,6 +15,7 @@ import net.vansen.fastserverpings.metrics.PingAvgMetrics;
 import net.vansen.fastserverpings.pipeline.FastPing;
 import net.vansen.fastserverpings.pipeline.status.Status;
 import net.vansen.fastserverpings.pipeline.status.StatusType;
+import net.vansen.fastserverpings.pipeline.utils.IconUtils;
 import net.vansen.fastserverpings.pipeline.utils.ViaUtils;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -163,9 +164,7 @@ public abstract class ServerPingerMixin {
                 }
             }
             ViaUtils.setTranslatingVersion(entry);
-            if (s.favicon() != null) {
-                entry.setIconBytes(ServerData.validateIcon(s.favicon().iconBytes()));
-            }
+            IconUtils.apply(entry, s.favicon(), saver);
         } else {
             entry.motd = Component.translatable("multiplayer.status.pinging");
             entry.ping = -1;
@@ -223,9 +222,7 @@ public abstract class ServerPingerMixin {
                         }
                     }
                     ViaUtils.setTranslatingVersion(entry);
-                    if (s.favicon() != null) {
-                        entry.setIconBytes(ServerData.validateIcon(s.favicon().iconBytes()));
-                    }
+                    IconUtils.apply(entry, s.favicon(), saver);
 
                     pingCallback.run();
                 } else if (s.type() == StatusType.COMPLETE) {

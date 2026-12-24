@@ -59,6 +59,6 @@ java {
 
 jar {
     from("LICENSE") {
-        rename { "${it}_${project.displayName}" }
+        rename { "${it}_${project.name}" }
     }
 }
